@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="is">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Merki / Fyrirtæki – Heimasíða</title>
+  <meta name="description" content="Nútímaleg, hraðvirk og aðgengileg vefsíða með undirsíðum og verslun." />
+  <style>
+    :root { --bg:#0b0e14; --card:#121826; --muted:#6b7280; --text:#e5e7eb; --brand:#60a5fa; --brand-2:#34d399; --ring:rgba(96,165,250,.45); --radius:16px; --shadow:0 10px 25px rgba(0,0,0,.25); --maxw:1100px; }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Inter,"Helvetica Neue",Arial; color:var(--text); background: radial-gradient(1200px 800px at 80% -10%, rgba(52,211,153,.15), transparent 60%), radial-gradient(1000px 700px at -10% 20%, rgba(96,165,250,.18), transparent 60%), var(--bg);}
+    a{color:inherit; text-decoration:none}
+    .container{width:100%; max-width:var(--maxw); margin:0 auto; padding:0 20px}
+    header{position:sticky; top:0; z-index:40; backdrop-filter:blur(8px); background:rgba(11,14,20,.6); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{display:inline-flex; align-items:center; gap:10px; font-weight:700}
+    .logo{width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); box-shadow:0 4px 18px rgba(96,165,250,.35), inset 0 0 10px rgba(255,255,255,.12)}
+    nav ul{display:flex; gap:18px; list-style:none; padding:0; margin:0; align-items:center}
+    nav a{color:var(--muted); font-weight:600; padding:8px 10px; border-radius:10px}
+    nav a[aria-current="page"], nav a:hover, nav a:focus{color:var(--text); background:rgba(255,255,255,.06); outline:none}
+    .cta{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#081018; font-weight:800; box-shadow:0 6px 22px rgba(79,70,229,.25)}
+    .cart-btn{display:inline-flex; align-items:center; gap:6px}
+    main{min-height:60vh}
+    section{padding:56px 0}
+    h1{margin:10px 0 14px; font-size:clamp(28px,5vw,52px); line-height:1.1}
+    .lead{color:#cbd5e1; font-size:clamp(16px,2.2vw,19px); max-width:60ch}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+    .grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+    .grid-4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px}
+    .muted{color:var(--muted)}
+    .hero{padding:72px 0 56px}
+    .hero-media{aspect-ratio:16/10; border-radius:14px; background:linear-gradient(135deg,rgba(96,165,250,.3),rgba(52,211,153,.25)); display:grid; place-items:center; color:#081018; font-weight:800}
+    .about{display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:center}
+    .cta-band{background:linear-gradient(135deg,rgba(96,165,250,.12),rgba(52,211,153,.12)); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:22px; display:flex; align-items:center; justify-content:space-between; gap:18px}
+    .product{display:flex; flex-direction:column; gap:10px}
+    .product img{width:100%; height:auto; border-radius:12px; border:1px solid rgba(255,255,255,.08)}
+    .price{font-weight:800}
+    footer{border-top:1px solid rgba(255,255,255,.08); padding:28px 0; color:var(--muted)}
+    @media (max-width: 1024px){ .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+    @media (max-width: 900px){ .grid-3{grid-template-columns:1fr} .about{grid-template-columns:1fr} }
+    @media (max-width: 640px){ .grid-4{grid-template-columns:1fr} nav ul{gap:10px} }
+  </style>
+  <!-- Snipcart (Static e-commerce). Replace API key below to enable live checkout. -->
+  <link rel="preconnect" href="https://app.snipcart.com">
+  <link rel="preconnect" href="https://cdn.snipcart.com">
+  <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.6.1/default/snipcart.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Aðalvalmynd">
+      <a href="#/" class="brand"><span class="logo" aria-hidden="true"></span> <span>Merki / Fyrirtæki</span></a>
+      <nav>
+        <ul>
+          <li><a href="#/" data-route>Forsíða</a></li>
+          <li><a href="#/um-okkur" data-route>Um okkur</a></li>
+          <li><a href="#/thjonusta" data-route>Þjónusta</a></li>
+          <li><a href="#/verk" data-route>Verk</a></li>
+          <li><a href="#/shop" data-route>Verslun</a></li>
+          <li><a href="#/hafdu-samband" class="cta" data-route>Hafðu samband</a></li>
+          <li><a href="#" class="cta cart-btn snipcart-checkout" aria-label="Skoða körfu">Karfan (<span class="snipcart-items-count">0</span>)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="app" aria-live="polite"></main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Merki / Fyrirtæki · <a class="muted" href="#/personuvernd" data-route>Persónuvernd</a></div>
+  </footer>
+
+  <noscript>
+    <div class="container" style="padding:12px 0;color:#fff">Vefurinn notar JavaScript fyrir undirsíður. Kveiktu á JavaScript eða notaðu eina-síðu útgáfuna.</div>
+  </noscript>
+
+  <script>
+    // Utilities
+    const el = (tag, attrs={}, html="") => { const e=document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if(k.startsWith("on")&&typeof v==="function"){ e.addEventListener(k.slice(2),v); } else if(k==="class") { e.className=v; } else { e.setAttribute(k,v); } } e.innerHTML=html; return e; };
+
+    // ==== PRODUCT DATA (edit here) ====
+    // Replace image URLs, names, prices (in your store currency). IDs must be unique and stable.
+    const PRODUCTS = [
+      { id:'tee-001', name:'Logo bolur', price:3990, img:'https://picsum.photos/seed/tee/800/600', desc:'Mjúkur bómullarbolur með merki.', url:'/index.html', options:"XS|S|M|L|XL" },
+      { id:'mug-002', name:'Kaffibolli', price:2490, img:'https://picsum.photos/seed/mug/800/600', desc:'Keramík bolli, uppþvottavélavænn.', url:'/index.html' },
+      { id:'hood-003', name:'Hettupeysa', price:9490, img:'https://picsum.photos/seed/hood/800/600', desc:'Hlý og þægileg hettupeysa.', url:'/index.html', options:"S|M|L|XL" },
+      { id:'sticker-004', name:'Límmiðar (5 stk)', price:990, img:'https://picsum.photos/seed/sticker/800/600', desc:'Vatnsheldir límmiðar.', url:'/index.html' }
+    ];
+
+    // Views (undirsíður)
+    const views = {
+      '/': () => `
+        <section class="hero">
+          <div class="about">
+            <div>
+              <div class="muted" style="text-transform:uppercase;letter-spacing:.12em;font-weight:700">Velkomin/n</div>
+              <h1>Byggjum saman flotta, hraðvirka og aðgengilega vefsíðu</h1>
+              <p class="lead">Þessi síða er nú með <strong>undirsíðum</strong> og <strong>verslun</strong> með öruggu "checkout" í gegnum þjónustu sem hentar kyrrstæðum vefjum.</p>
+              <div class="cta-band" style="margin-top:18px">
+                <div>
+                  <h3 style="margin:0 0 6px">Tilbúin/n að byrja?</h3>
+                  <p class="muted" style="margin:0">Smelltu á "Verslun" til að skoða vörur.</p>
+                </div>
+                <a class="cta" href="#/shop" data-route>Fara í verslun</a>
+              </div>
+            </div>
+            <div class="card"><div class="hero-media">Kynningarmynd / skjáskot</div></div>
+          </div>
+        </section>
+        <section>
+          <h2 style="margin:0 0 10px">Eiginleikar</h2>
+          <p class="muted">Nútímalegur grunnur sem auðvelt er að sérsníða.</p>
+          <div class="grid-3">
+            <article class="card"><h3>Hraði & frammistaða</h3><p>Hrein HTML/CSS/JS – engir þungir rammar.</p></article>
+            <article class="card"><h3>Aðgengi</h3><p>Góð litaskil, fókus og skjálestrastuðningur.</p></article>
+            <article class="card"><h3>Svaranlegt</h3><p>Virkar frábærlega á síma, spjaldtölvu og borðtölvu.</p></article>
+          </div>
+        </section>
+      `,
+      '/um-okkur': () => `
+        <section class="about">
+          <div>
+            <h1>Um okkur</h1>
+            <p>Segðu frá markmiðum, gildum og sögunni. Hægt er að bæta við tímalínu, teymi og ljósmyndum.</p>
+            <ul>
+              <li>Áhersla á gæði og einfaldleika</li>
+              <li>Skýr samskipti og gagnsæi</li>
+              <li>Árangursmiðuð nálgun</li>
+            </ul>
+          </div>
+          <div><img src="https://picsum.photos/800/520" alt="Mynd sem táknar starfsemi eða vörur" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.08)"/></div>
+        </section>
+      `,
+      '/thjonusta': () => `
+        <section>
+          <h1>Þjónusta</h1>
+          <div class="grid-3">
+            <article class="card"><h3>Vefhönnun</h3><p>Hönnun með áherslu á aðgengi og umbreytingar.</p></article>
+            <article class="card"><h3>Þróun</h3><p>Hraðar og öruggar uppsetningar með bestu verkfærum.</p></article>
+            <article class="card"><h3>Viðhald</h3><p>Uppfærslur, öryggi og afköst í forgangi.</p></article>
+          </div>
+        </section>
+      `,
+      '/verk': () => `
+        <section>
+          <h1>Verk</h1>
+          <p class="muted">Hér má sýna verkefni með myndum og stuttum lýsingum.</p>
+          <div class="grid-3">
+            <article class="card"><h3>Verk #1</h3><p>Lýsing á verki – niðurstöður og árangur.</p></article>
+            <article class="card"><h3>Verk #2</h3><p>Lýsing á verki – niðurstöður og árangur.</p></article>
+            <article class="card"><h3>Verk #3</h3><p>Lýsing á verki – niðurstöður og árangur.</p></article>
+          </div>
+        </section>
+      `,
+      '/shop': () => `
+        <section>
+          <h1>Verslun</h1>
+          <p class="muted">Bættu og breyttu vörum í <code>PRODUCTS</code> gagnaskránni í kóðanum. Smelltu á "Setja í körfu" til að bæta við, og "Karfan" til að ganga frá greiðslu.</p>
+          <div class="grid-4">
+            ${PRODUCTS.map(p=>`
+              <article class="card product" data-id="${p.id}">
+                <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+                <div style="display:flex;justify-content:space-between; gap:10px; align-items:center">
+                  <h3 style="margin:0">${p.name}</h3>
+                  <span class="price">${new Intl.NumberFormat('is-IS').format(p.price)} kr.</span>
+                </div>
+                <p class="muted" style="margin:0">${p.desc || ''}</p>
+                ${p.options ? `<label>Stærð
+                  <select id="opt-${p.id}">${p.options.split('|').map(o=>`<option value="${o}">${o}</option>`).join('')}</select>
+                </label>` : ''}
+                <button class="cta snipcart-add-item" style="width:max-content"
+                  data-item-id="${p.id}"
+                  data-item-price="${p.price}"
+                  data-item-url="${p.url}"
+                  data-item-name="${p.name}"
+                  data-item-description="${p.desc || ''}"
+                  data-item-image="${p.img}"
+                  ${p.options ? `data-item-custom1-name="Stærð" data-item-custom1-options="${p.options}"` : ''}
+                >Setja í körfu</button>
+              </article>
+            `).join('')}
+          </div>
+          <div style="height:16px"></div>
+          <div class="cta-band">
+            <div>
+              <strong>Karfan:</strong> <span class="muted">Smelltu til að ljúka kaupum.</span>
+            </div>
+            <a class="cta cart-btn snipcart-checkout" href="#">Klára kaup (<span class="snipcart-total-price"></span>)</a>
+          </div>
+        </section>
+      `,
+      '/hafdu-samband': () => `
+        <section>
+          <h1>Hafðu samband</h1>
+          <p class="muted">Fylltu út formið og við svörum fljótt.</p>
+          <form name="contact" method="post" data-netlify="true" onsubmit="event.preventDefault(); alert('Takk fyrir! Við höfum samband.'); this.reset();" class="card" style="max-width:720px">
+            <input type="hidden" name="form-name" value="contact" />
+            <label for="nafn">Nafn</label>
+            <input id="nafn" name="nafn" autocomplete="name" required />
+            <label for="netfang">Netfang</label>
+            <input id="netfang" name="netfang" type="email" autocomplete="email" required />
+            <label for="skilabod">Skilaboð</label>
+            <textarea id="skilabod" name="skilabod" placeholder="Hvernig getum við hjálpað?" required></textarea>
+            <label style="display:flex; gap:8px; align-items:center; margin-top:4px;">
+              <input type="checkbox" required />
+              <span>Ég samþykki <a href="#/personuvernd" data-route>skilmála</a>.</span>
+            </label>
+            <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="cta" type="submit">Senda</button></div>
+          </form>
+        </section>
+      `,
+      '/personuvernd': () => `
+        <section>
+          <h1>Persónuvernd</h1>
+          <p>Hér kemur stefna um meðferð persónuupplýsinga. Settu inn tilgang, varðveislutíma og réttindi notenda.</p>
+        </section>
+      `,
+      '404': () => `
+        <section>
+          <h1>Síða fannst ekki</h1>
+          <p class="muted">Slóðin er ekki til. <a href="#/" data-route>Fara á forsíðu</a>.</p>
+        </section>
+      `
+    };
+
+    // Router
+    const app = document.getElementById('app');
+    const titleBase = 'Merki / Fyrirtæki';
+    const setActive = (path) => {
+      document.querySelectorAll('nav a[data-route]').forEach(a=>{
+        const isActive = a.getAttribute('href') === '#'+path;
+        if (isActive) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+      });
+    };
+    const titles = { '/':'Forsíða', '/um-okkur':'Um okkur', '/thjonusta':'Þjónusta', '/verk':'Verk', '/shop':'Verslun', '/hafdu-samband':'Hafðu samband', '/personuvernd':'Persónuvernd' };
+    function render(){
+      const path = location.hash.replace(/^#/, '') || '/';
+      const view = views[path] || views['404'];
+      app.innerHTML = view();
+      document.title = `${titles[path] || 'Síða'} – ${titleBase}`;
+      setActive(path);
+    }
+    window.addEventListener('hashchange', render);
+    window.addEventListener('load', render);
+
+    // Progressive enhancement for router
+    document.addEventListener('click', (e)=>{
+      const a = e.target.closest('a[data-route]'); if (!a) return; setTimeout(render, 0);
+    });
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Snipcart root (paste your public API key) -->
+  <div hidden id="snipcart" data-config-modal-style="side" data-api-key="REPLACE_WITH_YOUR_SNIPCART_PUBLIC_API_KEY"></div>
+  <script async src="https://cdn.snipcart.com/themes/v3.6.1/default/snipcart.js"></script>
+</body>
+</html>
